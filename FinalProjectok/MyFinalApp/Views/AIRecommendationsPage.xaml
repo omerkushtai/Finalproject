@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:Class="Views.AIRecommendationsPage"
+             Title="AI Recommendations">
+
+    <ContentPage.BindingContext>
+        <vm:AIRecommendationsViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="30" Spacing="15">
+        <Label Text="{Binding Title}" FontSize="28" FontAttributes="Bold"/>
+        <Label Text="{Binding Description}"/>
+
+        <CollectionView ItemsSource="{Binding Recommendations}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" Margin="5">
+                        <Label Text="{Binding .}" FontSize="16"/>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Refresh Recommendations"/>
+    </VerticalStackLayout>
+</ContentPage>

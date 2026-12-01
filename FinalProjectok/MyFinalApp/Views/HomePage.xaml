@@ -1,43 +1,32 @@
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="Views.HomePage"
-    Title="Home"
-    BackgroundColor="#171323">
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ViewModels"
+             x:Class="Views.HomePage"
+             Title="Home">
+
+    <ContentPage.BindingContext>
+        <vm:HomeViewModel />
+    </ContentPage.BindingContext>
 
     <ScrollView>
-        <VerticalStackLayout Padding="25" Spacing="20">
+        <VerticalStackLayout Padding="30" Spacing="20">
 
-            <Label Text="PlaylistSwap"
-                   FontSize="32"
+            <Label Text="{Binding Title}"
+                   FontSize="30"
                    FontAttributes="Bold"
-                   TextColor="White"/>
+                   HorizontalOptions="Center"/>
 
-            <Label Text="Your music, everywhere."
+            <Label Text="{Binding Description}"
                    FontSize="16"
-                   TextColor="LightGray"/>
+                   HorizontalTextAlignment="Center"/>
 
-            <Label Text="What would you like to do?"
-                   FontSize="20"
-                   TextColor="White"/>
-
-            <Button Text="Transfer Playlists"
-                    BackgroundColor="#8054D9"/>
-
-            <Button Text="My Playlists"
-                    BackgroundColor="#8054D9"/>
-
-            <Button Text="AI Song Recommendations"
-                    BackgroundColor="#8054D9"/>
-
-            <Button Text="Listening Statistics"
-                    BackgroundColor="#8054D9"/>
-
-            <Button Text="Transfer History"
-                    BackgroundColor="#8054D9"/>
-
-            <Button Text="Connect Accounts"
-                    BackgroundColor="#8054D9"/>
+            <Button Text="Connect Accounts"/>
+            <Button Text="Transfer Playlists"/>
+            <Button Text="My Playlists"/>
+            <Button Text="AI Recommendations"/>
+            <Button Text="Listening Statistics"/>
+            <Button Text="Transfer History"/>
 
         </VerticalStackLayout>
     </ScrollView>

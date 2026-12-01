@@ -1,6 +1,9 @@
-namespace DefaultNamespace;
+namespace Views;
 
-public class TransferHistoryPage_xaml
+public partial class TransferHistoryPage : ContentPage
 {
-    
+    public TransferHistoryPage()
+    {
+        InitializeComponent();
+    }
 }

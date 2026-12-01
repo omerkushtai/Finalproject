@@ -1,6 +1,9 @@
-namespace DefaultNamespace;
+namespace Views;
 
-public class ListeningStatisticsPage_xaml
+public partial class ListeningStatisticsPage : ContentPage
 {
-    
+    public ListeningStatisticsPage()
+    {
+        InitializeComponent();
+    }
 }

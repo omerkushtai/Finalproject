@@ -1,6 +1,9 @@
-namespace DefaultNamespace;
+namespace Views;
 
-public class PlaylistTransferPage_xaml
+public partial class PlaylistTransferPage : ContentPage
 {
-    
+    public PlaylistTransferPage ()
+    {
+        InitializeComponent();
+    }
 }
