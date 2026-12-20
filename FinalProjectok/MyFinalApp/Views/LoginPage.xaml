@@ -18,6 +18,10 @@
                    Text="{Binding Password}" IsPassword="True" />
             <Button Text="{Binding PrimaryButtonText}"
                     Command="{Binding PrimaryCommand}" />
+            <Button Text="Don't have an account? Sign up"
+                    Command="{Binding GoToRegistrationCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="Blue" />
             <Label Text="{Binding StatusMessage}"
                    TextColor="Green"
                    HorizontalTextAlignment="Center" />

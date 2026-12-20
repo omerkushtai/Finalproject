@@ -1,14 +1,53 @@
-<?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="MyFinalApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:MyFinalApp"
-    Title="MyFinalApp">
+    xmlns:views="clr-namespace:Views"
+    FlyoutBehavior="Flyout"
+    Title="PlaylistSwap">
 
+    <!-- Login screen: no menu -->
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Route="LoginPage"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        FlyoutItemIsVisible="False" />
+
+    <!-- Main app menu -->
+    <FlyoutItem Title="Home" Route="home">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Connect Accounts" Route="connect">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:ConnectAccountsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Transfer Playlists" Route="transfer">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:PlaylistTransferPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="My Playlists" Route="playlists">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:MyPlaylistsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="AI Recommendations" Route="recommendations">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:AIRecommendationsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Listening Statistics" Route="statistics">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:ListeningStatisticsPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Transfer History" Route="history">
+        <ShellContent
+            ContentTemplate="{DataTemplate views:TransferHistoryPage}" />
+    </FlyoutItem>
 
 </Shell>
+
+

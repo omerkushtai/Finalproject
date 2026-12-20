@@ -21,12 +21,12 @@
                    FontSize="16"
                    HorizontalTextAlignment="Center"/>
 
-            <Button Text="Connect Accounts"/>
-            <Button Text="Transfer Playlists"/>
-            <Button Text="My Playlists"/>
-            <Button Text="AI Recommendations"/>
-            <Button Text="Listening Statistics"/>
-            <Button Text="Transfer History"/>
+            <Button Text="Connect Accounts" Command="{Binding ConnectCommand}" />
+            <Button Text="Transfer Playlists" Command="{Binding TransferCommand}" />
+            <Button Text="My Playlists" Command="{Binding PlaylistsCommand}" />
+            <Button Text="AI Recommendations" Command="{Binding RecommendationsCommand}" />
+            <Button Text="Listening Statistics" Command="{Binding StatisticsCommand}" />
+            <Button Text="Transfer History" Command="{Binding HistoryCommand}" />
 
         </VerticalStackLayout>
     </ScrollView>
