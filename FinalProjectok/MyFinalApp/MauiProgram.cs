@@ -21,9 +21,9 @@ public static class MauiProgram
             });
 
         // Register the database service
-        builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
-        builder.Services.AddTransient<RegistrationViewModel>();
-        builder.Services.AddTransient<RegistrationPage>();
+ 	builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
+	builder.Services.AddTransient<RegistrationViewModel>();
+	builder.Services.AddTransient<RegistrationPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

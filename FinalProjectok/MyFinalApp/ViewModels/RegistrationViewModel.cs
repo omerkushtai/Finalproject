@@ -1,4 +1,4 @@
-using System.Windows.Input;
+
 using Models;
 using Services;
 
@@ -8,97 +8,73 @@ public class RegistrationViewModel : BasePageViewModel
 {
     private readonly IDatabaseService _databaseService;
 
-    private string _fullName = "";
-    private string _email = "";
-    private string _password = "";
-    private string _confirmPassword = "";
-
-    public string FullName
-    {
-        get => _fullName;
-        set { _fullName = value; OnPropertyChanged(); }
-    }
-
-    public string Email
-    {
-        get => _email;
-        set { _email = value; OnPropertyChanged(); }
-    }
-
-    public string Password
-    {
-        get => _password;
-        set { _password = value; OnPropertyChanged(); }
-    }
-
-    public string ConfirmPassword
-    {
-        get => _confirmPassword;
-        set { _confirmPassword = value; OnPropertyChanged(); }
-    }
-
-    public ICommand RegisterCommand { get; }
-
     public RegistrationViewModel(IDatabaseService databaseService)
     {
         _databaseService = databaseService;
 
-        RegisterCommand = new Command(async () => await RegisterAsync());
+        Title = "Create Account";
+        Description = "Sign up to start using PlaylistSwap.";
+        PrimaryButtonText = "Sign Up";
+
+        // מחברים את הכפתור לפעולת ההרשמה
+        PrimaryCommand = new Command(async () => await RegisterAsync());
     }
 
     private async Task RegisterAsync()
     {
-        if (string.IsNullOrWhiteSpace(FullName) ||
+        if (string.IsNullOrWhiteSpace(Name) ||
             string.IsNullOrWhiteSpace(Email) ||
-            string.IsNullOrWhiteSpace(Password))
+            string.IsNullOrWhiteSpace(Password) ||
+            string.IsNullOrWhiteSpace(ConfirmPassword))
         {
-            await Shell.Current.DisplayAlert(
-                "Missing information",
-                "Please fill in all fields.",
-                "OK");
+            StatusMessage = "Please fill in all fields.";
             return;
         }
 
         if (Password != ConfirmPassword)
         {
-            await Shell.Current.DisplayAlert(
-                "Error",
-                "Passwords do not match.",
-                "OK");
+            StatusMessage = "Passwords do not match.";
             return;
         }
 
-        var existingUser = await _databaseService.DoesUserExistAsync(
-            Email, Email);
-
-        if (existingUser)
+        try
         {
+            bool exists = await _databaseService.DoesUserExistAsync(
+                Email.Trim(), Email.Trim());
+
+            if (exists)
+            {
+                StatusMessage = "An account with this email already exists.";
+                return;
+            }
+
+            string[] nameParts = Name.Trim().Split(' ', 2);
+
+            var user = new User
+            {
+                Username = Email.Trim(),
+                Email = Email.Trim(),
+                Password = Password,
+                FirstName = nameParts[0],
+                LastName = nameParts.Length > 1 ? nameParts[1] : "",
+                Role = "Registered"
+            };
+
+            await _databaseService.RegisterUserAsync(user);
+
+            StatusMessage = "Account created successfully!";
+
             await Shell.Current.DisplayAlert(
-                "Error",
-                "An account with this email already exists.",
-                "OK");
-            return;
+                "Success",
+                "Your account has been created!",
+                "Continue");
+
+            await Shell.Current.GoToAsync("//home");
         }
-
-        var nameParts = FullName.Trim().Split(' ', 2);
-
-        var user = new User
+        catch (Exception ex)
         {
-            Username = Email,
-            Email = Email,
-            Password = Password,
-            FirstName = nameParts[0],
-            LastName = nameParts.Length > 1 ? nameParts[1] : "",
-            Role = "Registered"
-        };
-
-        await _databaseService.RegisterUserAsync(user);
-
-        await Shell.Current.DisplayAlert(
-            "Success",
-            "Your account has been created!",
-            "Continue");
-
-        await Shell.Current.GoToAsync("//home");
+            StatusMessage = "Registration failed: " + ex.Message;
+        }
     }
 }
+

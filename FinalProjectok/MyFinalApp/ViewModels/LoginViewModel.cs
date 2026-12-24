@@ -1,27 +1,61 @@
-using Microsoft.Maui.Controls;
-using System.Windows.Input;
+
+using Models;
+using Services;
 
 namespace ViewModels;
 
 public class LoginViewModel : BasePageViewModel
 {
-    public ICommand GoToRegistrationCommand { get; }
+    private readonly IDatabaseService _databaseService;
 
-    public LoginViewModel()
+    public LoginViewModel(IDatabaseService databaseService)
     {
+        _databaseService = databaseService;
+
         Title = "Welcome back";
         Description = "Log in to continue to your playlists.";
         PrimaryButtonText = "Log in";
 
-        PrimaryCommand = new Command(async () =>
-        {
-            await Shell.Current.GoToAsync("//home");
-        });
+        PrimaryCommand = new Command(async () => await LoginAsync());
 
         GoToRegistrationCommand = new Command(async () =>
         {
             await Shell.Current.GoToAsync(
                 nameof(Views.RegistrationPage));
         });
+    }
+
+    public System.Windows.Input.ICommand GoToRegistrationCommand { get; }
+
+    private async Task LoginAsync()
+    {
+        if (string.IsNullOrWhiteSpace(Email) ||
+            string.IsNullOrWhiteSpace(Password))
+        {
+            StatusMessage = "Please enter your email and password.";
+            return;
+        }
+
+        try
+        {
+            var result = await _databaseService.ValidateUserAsync(
+                Email.Trim(), Password);
+
+            if (!result.IsSuccess)
+            {
+                StatusMessage = result.ErrorMessage;
+                return;
+            }
+
+            AppSession.CurrentUser = result.AuthenticatedUser;
+
+            StatusMessage = "Login successful!";
+
+            await Shell.Current.GoToAsync("//home");
+        }
+        catch (Exception ex)
+        {
+            StatusMessage = "Login failed: " + ex.Message;
+        }
     }
 }
