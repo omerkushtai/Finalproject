@@ -41,13 +41,17 @@ public class LoginViewModel : BasePageViewModel
             var result = await _databaseService.ValidateUserAsync(
                 Email.Trim(), Password);
 
-            if (!result.IsSuccess)
-            {
-                StatusMessage = result.ErrorMessage;
-                return;
-            }
+           if (!result.IsSuccess || result.AuthenticatedUser == null)
+			{
+    			StatusMessage = result.ErrorMessage
+        		?? "Login failed.";
 
-            AppSession.CurrentUser = result.AuthenticatedUser;
+    			return;
+			}
+
+			AppSession.CurrentUser = result.AuthenticatedUser;
+			if (Shell.Current is AppShell appShell)
+    		appShell.UpdateMenuVisibility();
 
             StatusMessage = "Login successful!";
 

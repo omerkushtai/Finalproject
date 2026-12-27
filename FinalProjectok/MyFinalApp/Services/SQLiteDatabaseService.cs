@@ -71,42 +71,55 @@ public class SQLiteDatabaseService : IDatabaseService
     }
 
     // Register a new user
-    public async Task RegisterUserAsync(User user)
-    {
-        user.Role = "Registered";
-        await _database.InsertAsync(user);
-    }
+  
+	public async Task RegisterUserAsync(User user)
+	{
+    	user.Role = "User";
+    	user.IsBlocked = false;
+
+    	await _database.InsertAsync(user);
+	}
 
     // Validate login details
-    public async Task<AuthResult> ValidateUserAsync(
-        string usernameOrEmail,
-        string password)
-    {
-        var users = await _database.QueryAsync<User>(
-            "SELECT * FROM Users WHERE Username = ? COLLATE NOCASE OR Email = ? COLLATE NOCASE",
-            usernameOrEmail,
-            usernameOrEmail
-        );
+   
+	public async Task<AuthResult> ValidateUserAsync(
+   		string usernameOrEmail,
+    	string password)
+	{
+    	var users = await _database.QueryAsync<User>(
+        	"SELECT * FROM Users WHERE Username = ? COLLATE NOCASE OR Email = ? COLLATE NOCASE",
+        	usernameOrEmail,
+        	usernameOrEmail
+   	 );
 
-        var user = users.FirstOrDefault(
-            u => u.Password == password
-        );
+    	var user = users.FirstOrDefault(
+       	u => u.Password == password
+   	 );
 
-        if (user == null)
-        {
-            return new AuthResult
-            {
-                IsSuccess = false,
-                ErrorMessage = "Incorrect username/email or password."
-            };
-        }
+    	if (user == null)
+    	{
+       	return new AuthResult
+        	{
+            IsSuccess = false,
+            ErrorMessage = "Incorrect username/email or password."
+       		 };
+   		}
 
-        return new AuthResult
-        {
-            IsSuccess = true,
-            AuthenticatedUser = user
-        };
-    }
+    	if (user.IsBlocked)
+    	{
+        	return new AuthResult
+        	{
+            	IsSuccess = false,
+            	ErrorMessage = "This account has been blocked."
+        	};
+    	}
+
+    	return new AuthResult
+    	{
+        	IsSuccess = true,
+        	AuthenticatedUser = user
+    	};
+	}
 
     // Check whether a username or email already exists
     public async Task<bool> DoesUserExistAsync(
@@ -230,4 +243,53 @@ public class SQLiteDatabaseService : IDatabaseService
             TotalDurationSeconds = tracks.Sum(t => t.DurationSeconds)
         };
     }
+    // Block or unblock a user (Admin only)
+    public async Task<int> SetUserBlockedAsync(
+        int userId,
+        bool isBlocked)
+    {
+        if (!AppSession.IsAdmin)
+            throw new UnauthorizedAccessException(
+                "Only administrators can block users.");
+
+        var user = await _database.FindAsync<User>(userId);
+
+        if (user == null)
+            return 0;
+
+        if (user.Id == AppSession.CurrentUser!.Id)
+            throw new InvalidOperationException(
+                "An administrator cannot block their own account.");
+
+        user.IsBlocked = isBlocked;
+
+        return await _database.UpdateAsync(user);
+    }
+
+    // Change a user's role (Admin only)
+    public async Task<int> ChangeUserRoleAsync(
+        int userId,
+        string newRole)
+    {
+        if (!AppSession.IsAdmin)
+            throw new UnauthorizedAccessException(
+                "Only administrators can change user roles.");
+
+        if (newRole != "User" && newRole != "Admin")
+            throw new ArgumentException("Invalid role.");
+
+        var user = await _database.FindAsync<User>(userId);
+
+        if (user == null)
+            return 0;
+
+        if (user.Id == AppSession.CurrentUser!.Id)
+            throw new InvalidOperationException(
+                "An administrator cannot change their own role.");
+
+        user.Role = newRole;
+
+        return await _database.UpdateAsync(user);
+    }
+
 }

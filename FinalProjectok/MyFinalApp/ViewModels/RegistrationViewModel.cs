@@ -1,4 +1,3 @@
-
 using Models;
 using Services;
 
@@ -16,7 +15,6 @@ public class RegistrationViewModel : BasePageViewModel
         Description = "Sign up to start using PlaylistSwap.";
         PrimaryButtonText = "Sign Up";
 
-        // מחברים את הכפתור לפעולת ההרשמה
         PrimaryCommand = new Command(async () => await RegisterAsync());
     }
 
@@ -39,8 +37,10 @@ public class RegistrationViewModel : BasePageViewModel
 
         try
         {
+            string email = Email.Trim();
+
             bool exists = await _databaseService.DoesUserExistAsync(
-                Email.Trim(), Email.Trim());
+                email, email);
 
             if (exists)
             {
@@ -52,24 +52,23 @@ public class RegistrationViewModel : BasePageViewModel
 
             var user = new User
             {
-                Username = Email.Trim(),
-                Email = Email.Trim(),
+                Username = email,
+                Email = email,
                 Password = Password,
                 FirstName = nameParts[0],
                 LastName = nameParts.Length > 1 ? nameParts[1] : "",
-                Role = "Registered"
+                Role = "User",
+                IsBlocked = false
             };
 
             await _databaseService.RegisterUserAsync(user);
 
-            StatusMessage = "Account created successfully!";
-
             await Shell.Current.DisplayAlert(
                 "Success",
-                "Your account has been created!",
+                "Your account has been created! Please log in.",
                 "Continue");
 
-            await Shell.Current.GoToAsync("//home");
+            await Shell.Current.GoToAsync("//LoginPage");
         }
         catch (Exception ex)
         {
@@ -77,4 +76,3 @@ public class RegistrationViewModel : BasePageViewModel
         }
     }
 }
-

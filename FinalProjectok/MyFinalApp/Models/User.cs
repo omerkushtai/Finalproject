@@ -21,7 +21,8 @@ public class User
     public string LastName { get; set; } = string.Empty;
     public string Phone { get; set; } = string.Empty;
 
-    // Guest, Registered, or Admin
     [NotNull]
-    public string Role { get; set; } = "Guest";
+    public string Role { get; set; } = "User";
+
+    public bool IsBlocked { get; set; } = false;
 }

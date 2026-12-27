@@ -13,37 +13,37 @@
         FlyoutItemIsVisible="False" />
 
     <!-- Main app menu -->
-    <FlyoutItem Title="Home" Route="home">
+    <FlyoutItem x:Name="HomeItem" Title="Home" Route="home">
         <ShellContent
             ContentTemplate="{DataTemplate views:HomePage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Connect Accounts" Route="connect">
+    <FlyoutItem x:Name="ConnectItem" Title="Connect Accounts" Route="connect">
         <ShellContent
             ContentTemplate="{DataTemplate views:ConnectAccountsPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Transfer Playlists" Route="transfer">
+    <FlyoutItem x:Name="TransferItem" Title="Transfer Playlists" Route="transfer">
         <ShellContent
             ContentTemplate="{DataTemplate views:PlaylistTransferPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="My Playlists" Route="playlists">
+    <FlyoutItem x:Name="PlaylistsItem" Title="My Playlists" Route="playlists">
         <ShellContent
             ContentTemplate="{DataTemplate views:MyPlaylistsPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="AI Recommendations" Route="recommendations">
+    <FlyoutItem x:Name="RecommendationsItem" Title="AI Recommendations" Route="recommendations">
         <ShellContent
             ContentTemplate="{DataTemplate views:AIRecommendationsPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Listening Statistics" Route="statistics">
+    <FlyoutItem x:Name="StatisticsItem" Title="Listening Statistics" Route="statistics">
         <ShellContent
             ContentTemplate="{DataTemplate views:ListeningStatisticsPage}" />
     </FlyoutItem>
 
-    <FlyoutItem Title="Transfer History" Route="history">
+    <FlyoutItem x:Name="HistoryItem" Title="Transfer History" Route="history">
         <ShellContent
             ContentTemplate="{DataTemplate views:TransferHistoryPage}" />
     </FlyoutItem>

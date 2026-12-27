@@ -1,4 +1,3 @@
-
 using Models;
 
 namespace Services;
@@ -17,6 +16,10 @@ public interface IDatabaseService
     Task<List<User>> GetAllUsersAsync();
     Task<int> SaveUserAsync(User user);
     Task<int> DeleteUserAsync(User user);
+
+    // Admin user management
+    Task<int> SetUserBlockedAsync(int userId, bool isBlocked);
+    Task<int> ChangeUserRoleAsync(int userId, string newRole);
 
     // Playlists
     Task<List<Playlist>> GetPlaylistsAsync(int userId);
