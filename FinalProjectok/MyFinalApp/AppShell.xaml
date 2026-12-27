@@ -48,6 +48,9 @@
             ContentTemplate="{DataTemplate views:TransferHistoryPage}" />
     </FlyoutItem>
 
+    <!-- Logout -->
+    <MenuItem
+        Text="Logout"
+        Clicked="OnLogoutClicked" />
+
 </Shell>
-
-

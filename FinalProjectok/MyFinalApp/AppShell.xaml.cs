@@ -1,6 +1,7 @@
-﻿namespace MyFinalApp;
-
+﻿using Models;
 using Views;
+
+namespace MyFinalApp;
 
 public partial class AppShell : Shell
 {
@@ -11,5 +12,12 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(
             nameof(RegistrationPage),
             typeof(RegistrationPage));
+    }
+
+    private async void OnLogoutClicked(object sender, EventArgs e)
+    {
+        AppSession.Logout();
+
+        await Shell.Current.GoToAsync("//LoginPage");
     }
 }
